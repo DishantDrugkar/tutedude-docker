@@ -1,22 +1,16 @@
 from flask import Flask, request, jsonify
-from datetime import datetime
 
 app = Flask(__name__)
 
-@app.route('/')
-def home():
-    return "Flask backend running."
-
-@app.route('/submit', methods=['POST'])
-def submit():
-    if request.is_json:
-        data = request.get_json()
+@app.route('/process', methods=['GET', 'POST'])
+def process_data():
+    if request.method == "POST":
+        data = request.get_json(force=True) or {}
+        name = data.get('name', 'Guest')
+        return jsonify({"message": f"Hello {name}, your data has been processed by Flask backend!"})
     else:
-        data = request.form.to_dict()
-
-    data['received_at'] = datetime.utcnow().isoformat() + 'Z'
-    print("Received data:", data)
-    return jsonify({"status": "success", "received": data}), 200
+        # Browser GET request ke liye
+        return jsonify({"message": "Send a POST request with JSON data"})
 
 if __name__ == "__main__":
-    app.run(host='0.0.0.0', port=5000)
+    app.run(host="0.0.0.0", port=5000)

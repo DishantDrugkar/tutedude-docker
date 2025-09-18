@@ -1,26 +1,16 @@
 version: "3.8"
 
 services:
-  backend:
-    build: ./backend
-    container_name: flask-backend
-    ports:
-      - "5001:5000"
-    networks:
-      - app-net
-
   frontend:
     build: ./frontend
-    container_name: node-frontend
     ports:
       - "3000:3000"
-    environment:
-      - BACKEND_URL=http://backend:5000
     depends_on:
       - backend
-    networks:
-      - app-net
+    environment:
+      - BACKEND_URL=http://backend:5000   # 👈 yaha se frontend ko backend ka URL milega
 
-networks:
-  app-net:
-    driver: bridge
+  backend:
+    build: ./backend
+    ports:
+      - "5002:5000"
